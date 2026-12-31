@@ -13,38 +13,31 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22.19.0"
-
       - name: Install FFmpeg and unzip
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg unzip
-
       - name: Extract AETHER project
         run: |
-          test -f aether-ai-reel-hyperframes-fixed.zip
-          unzip -q aether-ai-reel-hyperframes-fixed.zip -d .
+          test -f aether-ai-reel-hyperframes-v2.zip
+          unzip -q aether-ai-reel-hyperframes-v2.zip -d .
           test -f aether-ai-reel/index.html
           test -f aether-ai-reel/hyperframes.json
-
       - name: Check HyperFrames environment
         working-directory: aether-ai-reel
         run: npx --yes hyperframes@latest doctor --json
-
       - name: Validate project
         working-directory: aether-ai-reel
         run: npx --yes hyperframes@latest check --json
-
       - name: Render MP4
         working-directory: aether-ai-reel
         run: |
           mkdir -p out
           npx --yes hyperframes@latest render --output out/aether-reel-1080x1920.mp4 --fps 30 --quality high
-
       - name: Upload rendered Reel
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,4 +45,3 @@ jobs:
           name: aether-reel-mp4
           path: aether-ai-reel/out/aether-reel-1080x1920.mp4
           if-no-files-found: warn
-
