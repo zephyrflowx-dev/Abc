@@ -1,4 +1,5 @@
-name: Render AETHER Reel
+
+name: Render Pedal Plane Reel
 
 on:
   workflow_dispatch:
@@ -10,38 +11,47 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22.19.0"
+
       - name: Install FFmpeg and unzip
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg unzip
-      - name: Extract AETHER project
+
+      - name: Extract Pedal Plane project
         run: |
-          test -f aether-ai-reel-hyperframes-v2.zip
-          unzip -q aether-ai-reel-hyperframes-v2.zip -d .
-          test -f aether-ai-reel/index.html
-          test -f aether-ai-reel/hyperframes.json
+          test -f pedal-plane-meme-reel-hyperframes-fixed.zip
+          unzip -q pedal-plane-meme-reel-hyperframes-fixed.zip -d .
+          test -f pedal-plane-meme-reel/index.html
+          test -f pedal-plane-meme-reel/hyperframes.json
+
       - name: Check HyperFrames environment
-        working-directory: aether-ai-reel
+        working-directory: pedal-plane-meme-reel
         run: npx --yes hyperframes@latest doctor --json
+
       - name: Validate project
-        working-directory: aether-ai-reel
+        working-directory: pedal-plane-meme-reel
         run: npx --yes hyperframes@latest check --json
+
       - name: Render MP4
-        working-directory: aether-ai-reel
+        working-directory: pedal-plane-meme-reel
         run: |
           mkdir -p out
-          npx --yes hyperframes@latest render --output out/aether-reel-1080x1920.mp4 --fps 30 --quality high
+          npx --yes hyperframes@latest render --output out/pedal-plane-meme-1080x1920.mp4 --fps 30 --quality high
+
       - name: Upload rendered Reel
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aether-reel-mp4
-          path: aether-ai-reel/out/aether-reel-1080x1920.mp4
+          name: pedal-plane-reel-mp4
+          path: pedal-plane-meme-reel/out/pedal-plane-meme-1080x1920.mp4
           if-no-files-found: warn
+
