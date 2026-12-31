@@ -10,7 +10,6 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,8 +26,8 @@ jobs:
 
       - name: Extract AETHER project
         run: |
-          test -f aether-ai-reel-hyperframes.zip
-          unzip -q aether-ai-reel-hyperframes.zip -d .
+          test -f aether-ai-reel-hyperframes-fixed.zip
+          unzip -q aether-ai-reel-hyperframes-fixed.zip -d .
           test -f aether-ai-reel/index.html
           test -f aether-ai-reel/hyperframes.json
 
@@ -44,7 +43,7 @@ jobs:
         working-directory: aether-ai-reel
         run: |
           mkdir -p out
-          npx --yes hyperframes@latest render -o out/aether-reel-1080x1920.mp4 --fps 30 --quality high
+          npx --yes hyperframes@latest render --output out/aether-reel-1080x1920.mp4 --fps 30 --quality high
 
       - name: Upload rendered Reel
         if: always()
@@ -53,3 +52,4 @@ jobs:
           name: aether-reel-mp4
           path: aether-ai-reel/out/aether-reel-1080x1920.mp4
           if-no-files-found: warn
+
